@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — deep security blue + cyan accent */
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9ebff;
+  --color-brand-200: #bcdcff;
+  --color-brand-300: #8ec6ff;
+  --color-brand-400: #59a6ff;
+  --color-brand-500: #3182ff;
+  --color-brand-600: #1a61f5;
+  --color-brand-700: #154be1;
+  --color-brand-800: #183fb6;
+  --color-brand-900: #1a3a8f;
+  --color-brand-950: #14245a;
+
+  /* Accent — shield green/teal */
+  --color-accent-400: #2dd4bf;
+  --color-accent-500: #14b8a6;
+  --color-accent-600: #0d9488;
+
+  /* Neutral ink scale */
+  --color-ink-50: #f6f7f9;
+  --color-ink-100: #eceef2;
+  --color-ink-200: #d5dae2;
+  --color-ink-300: #b0bac8;
+  --color-ink-400: #8492a7;
+  --color-ink-500: #64748b;
+  --color-ink-600: #4d5a6d;
+  --color-ink-700: #3f4a59;
+  --color-ink-800: #363f4c;
+  --color-ink-900: #1c232e;
+  --color-ink-950: #0d1219;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-4xl: 2rem;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #1c232e;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d1219;
+    --foreground: #eceef2;
+    color-scheme: dark;
+  }
+}
+
+* {
+  border-color: color-mix(in oklab, var(--color-ink-200) 60%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-brand-500) 30%, transparent);
+}
+
+/* Utility: gradient text */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--color-brand-600),
+    var(--color-accent-500) 60%,
+    var(--color-brand-400)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle grid backdrop */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-ink-300) 18%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink-300) 18%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Fade-in animation used across sections */
+@keyframes eos-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: eos-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up {
+    animation: none;
+  }
+}
